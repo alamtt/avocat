@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maître Yvonne Dinis – Avocate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { font-family: 'Times New Roman', serif; margin: 0; background: #fcfcfc; color: #2c2c2c; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        header { border-bottom: 1px solid #d4af37; padding: 25px 0; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
+        h1 { font-size: 2.5rem; margin: 0; font-weight: normal; letter-spacing: 3px; }
+        .gold { color: #d4af37; }
+        nav { display: flex; align-items: center; gap: 20px; }
+        nav a { margin-left: 20px; text-decoration: none; color: #2c2c2c; font-size: 1.1rem; }
+        .lang-selector select { padding: 6px 10px; border-radius: 20px; border: 1px solid #d4af37; background: white; font-weight: bold; cursor: pointer; }
+        .card { background: white; padding: 35px; border-radius: 6px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); border: 1px solid #eee; margin: 40px 0; }
+        h2 { border-left: 5px solid #d4af37; padding-left: 20px; margin-top: 0; }
+        .form-group { margin-bottom: 22px; }
+        label { font-weight: bold; display: block; margin-bottom: 8px; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; font-family: inherit; }
+        input:focus, select:focus, textarea:focus { border-color: #d4af37; outline: none; }
+        .btn { background: #d4af37; color: white; border: none; padding: 14px 28px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .btn:hover { background: #b58e2a; }
+        footer { background: #1a1a1a; color: #aaa; text-align: center; padding: 20px; margin-top: 60px; }
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background: #25D366; color: white; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 100; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+        .whatsapp-float:hover { transform: scale(1.1); background: #1da851; }
+        .error { color: #c0392b; font-size: 14px; display: none; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>YVONNE <span class="gold">DINIS</span></h1>
+                <div data-i18n="subtitle">Avocate à la Cour</div>
+            </div>
+            <nav>
+                <a href="#" data-i18n="nav_cabinet">Cabinet</a>
+                <a href="#" data-i18n="nav_expertise">Expertises</a>
+                <a href="#" data-i18n="nav_contact">Contact</a>
+                <div class="lang-selector">
+                    <select id="languageSelect">
+                        <option value="fr" selected>🇫🇷 Français</option>
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="it">🇮🇹 Italiano</option>
+                        <option value="de">🇩🇪 Deutsch</option>
+                    </select>
+                </div>
+            </nav>
+        </header>
+
+        <div class="card">
+            <h2 data-i18n="form_title">Demande de consultation juridique</h2>
+            <p style="margin-bottom: 30px;" data-i18n="form_sub">Remplissez ce formulaire, nous vous recontacterons rapidement. Les informations seront transmises via WhatsApp.</p>
+
+            <form id="lawyerForm">
+                <div class="form-group">
+                    <label data-i18n="label_name">Nom complet *</label>
+                    <input type="text" id="clientName" data-i18n-placeholder="placeholder_name" placeholder="Votre nom" required>
+                    <div class="error" id="nameLawError" data-i18n="error_name">Nom requis</div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_phone">Téléphone WhatsApp *</label>
+                    <input type="tel" id="clientPhone" data-i18n-placeholder="placeholder_phone" placeholder="+33 ..." required>
+                    <div class="error" id="phoneLawError" data-i18n="error_phone">Numéro requis</div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_email">Email *</label>
+                    <input type="email" id="clientEmail" data-i18n-placeholder="placeholder_email" placeholder="email@exemple.com" required>
+                    <div class="error" id="emailLawError" data-i18n="error_email">Email valide requis</div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_domain">Domaine du droit *</label>
+                    <select id="lawDomain" required>
+                        <option value="" data-i18n="option_select">-- Choisissez --</option>
+                        <option data-i18n="domain_business">Droit des affaires</option>
+                        <option data-i18n="domain_family">Droit de la famille</option>
+                        <option data-i18n="domain_realestate">Droit immobilier</option>
+                        <option data-i18n="domain_criminal">Droit pénal</option>
+                        <option data-i18n="domain_arbitration">Arbitrage / Médiation</option>
+                        <option data-i18n="domain_other">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_date">Date souhaitée pour le rendez-vous *</label>
+                    <input type="date" id="appointmentDate" required>
+                    <div class="error" id="dateError" data-i18n="error_date">Date requise</div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_description">Brève description de votre affaire</label>
+                    <textarea id="caseDescription" rows="4" data-i18n-placeholder="placeholder_description" placeholder="Décrivez votre situation..."></textarea>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                    <button type="button" class="btn" id="lawyerSendBtn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">Envoyer la demande</span></button>
+                    <span style="color: #666;" data-i18n="response_time">Réponse sous 24h</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Cabinet Yvonne Dinis | <span data-i18n="footer_whatsapp">WhatsApp :</span> <a href="https://wa.me/447441425176" style="color:#d4af37;">+44 7441 425176</a></p>
+    </footer>
+    <a href="https://wa.me/447441425176" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        const translations = {
+            fr: {
+                subtitle: "Avocate à la Cour", nav_cabinet: "Cabinet", nav_expertise: "Expertises", nav_contact: "Contact",
+                form_title: "Demande de consultation juridique", form_sub: "Remplissez ce formulaire, nous vous recontacterons rapidement. Les informations seront transmises via WhatsApp.",
+                label_name: "Nom complet *", placeholder_name: "Votre nom", error_name: "Nom requis",
+                label_phone: "Téléphone WhatsApp *", placeholder_phone: "+33 ...", error_phone: "Numéro requis",
+                label_email: "Email *", placeholder_email: "email@exemple.com", error_email: "Email valide requis",
+                label_domain: "Domaine du droit *", option_select: "-- Choisissez --",
+                domain_business: "Droit des affaires", domain_family: "Droit de la famille", domain_realestate: "Droit immobilier", domain_criminal: "Droit pénal", domain_arbitration: "Arbitrage / Médiation", domain_other: "Autre",
+                label_date: "Date souhaitée pour le rendez-vous *", error_date: "Date requise",
+                label_description: "Brève description de votre affaire", placeholder_description: "Décrivez votre situation...",
+                btn_send: "Envoyer la demande", response_time: "Réponse sous 24h", footer_whatsapp: "WhatsApp :",
+                wa_header: "*DEMANDE DE CONSULTATION – CABINET YVONNE DINIS*",
+                wa_client: "Client :", wa_phone: "Tél :", wa_email: "Email :", wa_domain: "Domaine :", wa_date: "Date souhaitée :", wa_description: "Description :",
+                wa_footer: "✅ Merci de confirmer le rendez-vous."
+            },
+            es: {
+                subtitle: "Abogada", nav_cabinet: "Bufete", nav_expertise: "Especialidades", nav_contact: "Contacto",
+                form_title: "Solicitud de consulta jurídica", form_sub: "Complete este formulario, le contactaremos rápidamente. La información se enviará por WhatsApp.",
+                label_name: "Nombre completo *", placeholder_name: "Su nombre", error_name: "Nombre requerido",
+                label_phone: "Teléfono WhatsApp *", placeholder_phone: "+34 ...", error_phone: "Número requerido",
+                label_email: "Correo electrónico *", placeholder_email: "correo@ejemplo.com", error_email: "Email válido requerido",
+                label_domain: "Área del derecho *", option_select: "-- Elija --",
+                domain_business: "Derecho mercantil", domain_family: "Derecho de familia", domain_realestate: "Derecho inmobiliario", domain_criminal: "Derecho penal", domain_arbitration: "Arbitraje / Mediación", domain_other: "Otro",
+                label_date: "Fecha deseada para la cita *", error_date: "Fecha requerida",
+                label_description: "Breve descripción de su caso", placeholder_description: "Describa su situación...",
+                btn_send: "Enviar solicitud", response_time: "Respuesta en 24h", footer_whatsapp: "WhatsApp:",
+                wa_header: "*SOLICITUD DE CONSULTA – BUFETE YVONNE DINIS*",
+                wa_client: "Cliente:", wa_phone: "Tel:", wa_email: "Email:", wa_domain: "Área:", wa_date: "Fecha deseada:", wa_description: "Descripción:",
+                wa_footer: "✅ Gracias por confirmar la cita."
+            },
+            it: {
+                subtitle: "Avvocatessa", nav_cabinet: "Studio", nav_expertise: "Competenze", nav_contact: "Contatti",
+                form_title: "Richiesta di consulenza legale", form_sub: "Compili questo modulo, la ricontatteremo rapidamente. I dati saranno inviati via WhatsApp.",
+                label_name: "Nome completo *", placeholder_name: "Il suo nome", error_name: "Nome obbligatorio",
+                label_phone: "Telefono WhatsApp *", placeholder_phone: "+39 ...", error_phone: "Numero obbligatorio",
+                label_email: "Email *", placeholder_email: "email@esempio.it", error_email: "Email valida obbligatoria",
+                label_domain: "Ramo del diritto *", option_select: "-- Selezioni --",
+                domain_business: "Diritto commerciale", domain_family: "Diritto di famiglia", domain_realestate: "Diritto immobiliare", domain_criminal: "Diritto penale", domain_arbitration: "Arbitrato / Mediazione", domain_other: "Altro",
+                label_date: "Data preferita per l'appuntamento *", error_date: "Data obbligatoria",
+                label_description: "Breve descrizione del caso", placeholder_description: "Descriva la sua situazione...",
+                btn_send: "Invia richiesta", response_time: "Risposta entro 24h", footer_whatsapp: "WhatsApp:",
+                wa_header: "*RICHIESTA DI CONSULENZA – STUDIO YVONNE DINIS*",
+                wa_client: "Cliente:", wa_phone: "Tel:", wa_email: "Email:", wa_domain: "Ramo:", wa_date: "Data preferita:", wa_description: "Descrizione:",
+                wa_footer: "✅ La ringrazio, attendo conferma dell'appuntamento."
+            },
+            de: {
+                subtitle: "Rechtsanwältin", nav_cabinet: "Kanzlei", nav_expertise: "Fachgebiete", nav_contact: "Kontakt",
+                form_title: "Anfrage für Rechtsberatung", form_sub: "Füllen Sie das Formular aus, wir melden uns schnellstmöglich. Die Daten werden per WhatsApp übermittelt.",
+                label_name: "Vollständiger Name *", placeholder_name: "Ihr Name", error_name: "Name erforderlich",
+                label_phone: "WhatsApp-Telefon *", placeholder_phone: "+49 ...", error_phone: "Nummer erforderlich",
+                label_email: "E-Mail *", placeholder_email: "email@beispiel.de", error_email: "Gültige E-Mail erforderlich",
+                label_domain: "Rechtsgebiet *", option_select: "-- Bitte wählen --",
+                domain_business: "Wirtschaftsrecht", domain_family: "Familienrecht", domain_realestate: "Immobilienrecht", domain_criminal: "Strafrecht", domain_arbitration: "Schiedsverfahren / Mediation", domain_other: "Sonstiges",
+                label_date: "Gewünschter Termin *", error_date: "Datum erforderlich",
+                label_description: "Kurze Beschreibung Ihres Anliegens", placeholder_description: "Beschreiben Sie Ihre Situation...",
+                btn_send: "Anfrage senden", response_time: "Antwort innerhalb 24h", footer_whatsapp: "WhatsApp:",
+                wa_header: "*BERATUNGSANFRAGE – KANZLEI YVONNE DINIS*",
+                wa_client: "Mandant:", wa_phone: "Tel:", wa_email: "E-Mail:", wa_domain: "Rechtsgebiet:", wa_date: "Gewünschter Termin:", wa_description: "Beschreibung:",
+                wa_footer: "✅ Vielen Dank, bitte bestätigen Sie den Termin."
+            }
+        };
+
+        let currentLang = 'fr';
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if(t[k]) el.textContent = t[k]; });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if(t[k]) el.placeholder = t[k]; });
+            const domainSelect = document.getElementById('lawDomain');
+            if (domainSelect) {
+                const options = domainSelect.options;
+                for (let i = 0; i < options.length; i++) {
+                    const opt = options[i];
+                    const key = opt.getAttribute('data-i18n');
+                    if (key && t[key]) opt.textContent = t[key];
+                }
+            }
+            document.querySelectorAll('select option[value=""]').forEach(opt => { opt.textContent = t.option_select || '--'; });
+            document.title = `Maître Yvonne Dinis – ${t.subtitle}`;
+            currentLang = lang;
+        }
+
+        document.getElementById('languageSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
+        applyLanguage('fr');
+
+        const sendBtn = document.getElementById('lawyerSendBtn');
+        sendBtn.addEventListener('click', function() {
+            const t = translations[currentLang];
+            const clientName = document.getElementById('clientName');
+            const clientPhone = document.getElementById('clientPhone');
+            const clientEmail = document.getElementById('clientEmail');
+            const lawDomain = document.getElementById('lawDomain');
+            const appointmentDate = document.getElementById('appointmentDate');
+            const caseDescription = document.getElementById('caseDescription');
+            let ok = true;
+            document.getElementById('nameLawError').style.display = clientName.value.trim() ? 'none' : 'block'; if(!clientName.value.trim()) ok = false;
+            document.getElementById('phoneLawError').style.display = clientPhone.value.trim().length > 5 ? 'none' : 'block'; if(clientPhone.value.trim().length <= 5) ok = false;
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.value);
+            document.getElementById('emailLawError').style.display = emailOk ? 'none' : 'block'; if(!emailOk) ok = false;
+            document.getElementById('dateError').style.display = appointmentDate.value ? 'none' : 'block'; if(!appointmentDate.value) ok = false;
+            if (lawDomain.value === '') { alert(t.option_select); ok = false; }
+            if (!ok) return;
+
+            let msg = `${t.wa_header}%0A%0A`;
+            msg += `👤 ${t.wa_client} ${encodeURIComponent(clientName.value.trim())}%0A`;
+            msg += `📞 ${t.wa_phone} ${encodeURIComponent(clientPhone.value.trim())}%0A`;
+            msg += `📧 ${t.wa_email} ${encodeURIComponent(clientEmail.value.trim())}%0A`;
+            msg += `⚖️ ${t.wa_domain} ${encodeURIComponent(lawDomain.options[lawDomain.selectedIndex].text)}%0A`;
+            msg += `📅 ${t.wa_date} ${encodeURIComponent(appointmentDate.value)}%0A`;
+            if (caseDescription.value.trim()) msg += `📝 ${t.wa_description} ${encodeURIComponent(caseDescription.value.trim())}%0A`;
+            msg += `%0A${t.wa_footer}`;
+            window.open(`https://wa.me/447441425176?text=${msg}`, '_blank');
+        });
+    </script>
+</body>
+</html>
